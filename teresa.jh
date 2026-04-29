@@ -1,0 +1,41 @@
+
+
+entity EmployeeEntity {
+  name String
+    
+      surname String
+
+      office String
+    
+      emailString String 
+
+
+     active Boolean
+
+     adminPermission Boolean 
+    
+    profile ProfileEntity
+
+	referent EmployeeEntity
+}
+
+entity ResourceEntity {
+  code String
+  description String required
+  price BigDecimal required min(0)
+  referent EmployeeEntity 
+}
+
+
+
+
+relationship ManyToMany {
+  ResourceEntity to EmployeeEntity
+}
+
+paginate ResourceEntity with pagination
+paginate EmployeeEntity with pagination
+
+service all with serviceClass
+dto all with mapstruct
+
