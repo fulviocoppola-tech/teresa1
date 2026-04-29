@@ -1,0 +1,48 @@
+
+enum CategoryType {
+  ANTIPASTI
+  PRIMI
+  SECONDI
+  CONTORNI
+  DOLCI
+  BEVANDE
+}
+
+entity Category {
+  name String required
+  type CategoryType required
+  description String
+  displayOrder Integer
+}
+
+entity MenuItem {
+  name String required
+  description String required
+  price BigDecimal required min(0)
+  imageUrl String
+  available Boolean required
+  preparationTime Integer
+  createdDate Instant
+  updatedDate Instant
+}
+
+entity Allergen {
+  name String required
+  code String required unique
+  description String
+}
+
+relationship ManyToOne {
+  MenuItem{category(name) required} to Category
+}
+
+relationship ManyToMany {
+  MenuItem{allergens(name)} to Allergen{menuItems}
+}
+
+paginate MenuItem with pagination
+paginate Category with pagination
+
+service all with serviceClass
+dto all with mapstruct
+
