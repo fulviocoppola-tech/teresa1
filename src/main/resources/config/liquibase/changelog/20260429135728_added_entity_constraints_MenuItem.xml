@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MenuItem.
+    -->
+    <changeSet id="20260429135728-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="category_id"
+                                 baseTableName="menu_item"
+                                 constraintName="fk_menu_item__category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="category"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="menu_item_id"
+                                 baseTableName="rel_menu_item__allergens"
+                                 constraintName="fk_rel_menu_item__allergens__menu_item_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="menu_item"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="allergens_id"
+                                 baseTableName="rel_menu_item__allergens"
+                                 constraintName="fk_rel_menu_item__allergens__allergens_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="allergen"
+                                 />
+    </changeSet>
+</databaseChangeLog>
